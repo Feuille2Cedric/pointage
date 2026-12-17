@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162921">
+  <meta name="description" content="Crée tes compteurs personnels et retrouve tes comptages jour après jour.">
+  <title>Pointage · Compteurs personnels</title>
+  <link rel="icon" href="./pointage.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./supabase/config.js"></script>
+  <script defer src="./supabase/supabase.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Pointage, accueil">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Pointage<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#accueil" data-route="accueil"><span data-icon="grid"></span> Compteurs</a>
+        <a href="#statistiques" data-route="statistiques"><span data-icon="chart"></span> Statistiques</a>
+        <a href="#historique" data-route="historique"><span data-icon="clock"></span> Historique</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-button" type="button" data-action="account"><span data-icon="user"></span> <span id="account-label">Se connecter</span></button>
+        <p><span class="local-dot" aria-hidden="true"></span> <span id="sync-status" role="status">Sur cet appareil</span></p>
+      </div>
+    </aside>
+    <main id="content" class="main" tabindex="-1">
+      <header class="top">
+        <div><p class="eyebrow" id="page-date"></p><h1 id="page-title">Mes compteurs</h1></div>
+        <button class="button primary" type="button" data-action="new"><span data-icon="plus"></span><span>Nouveau compteur</span></button>
+      </header>
+      <div id="view"></div>
+      <noscript>Active JavaScript pour utiliser les compteurs.</noscript>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" hidden>
+    <span class="toast-icon" data-icon="check" aria-hidden="true"></span>
+    <span id="toast-message" role="status" aria-live="polite"></span>
+    <button id="undo" type="button" data-action="undo" hidden>Annuler</button>
+    <button class="icon-button toast-close" type="button" data-action="dismiss" aria-label="Fermer la notification"><span data-icon="close"></span></button>
+  </div>
+</body>
+</html>
